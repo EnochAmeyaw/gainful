@@ -1,5 +1,5 @@
 import {useCloudImage} from './CloudImages';
-import {muscleGroup} from './imageQueue';
+import {muscleGroup} from './imageQueueUtils';
 import {usePalette,Palette} from './theme';
 import {matchedImageId} from './imageMatching';
 import React,{useState} from 'react';

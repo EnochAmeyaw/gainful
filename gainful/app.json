@@ -2,6 +2,7 @@
   "expo": {
     "name": "Gainful",
     "slug": "gainful",
+    "scheme": "gainful",
     "version": "0.9.9",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
@@ -20,6 +21,9 @@
       "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#101714"
-    }
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
   }
 }
