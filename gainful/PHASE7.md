@@ -1,0 +1,9 @@
+# Phase 7 — Cloud image catalog
+Install after Phase 6.1. Back up App.tsx and merge any independent edits. No dependency or package changes.
+1. In Supabase SQL Editor run supabase/phase7.sql. Confirm exercise-images is a public bucket dedicated to approved assets only. Never store private uploads there. Client writes are blocked; use your trusted dashboard to publish. No service-role key in the app.
+2. Upload supabase/catalog.example.json as catalog.json at the bucket root (initially empty).
+3. Configure existing EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in your local .env, then restart Expo. Without configuration bundled images still work.
+4. To publish, upload a reviewed WebP under approved/cable-curl-v1.webp, then replace catalog.json with [{"name":"Cable curl","equipment":"Cable","path":"approved/cable-curl-v1.webp"}]. Keep all previous entries when adding more. Use versioned filenames for replacements. Catalog matches exact normalized name and equipment; duplicates are ignored.
+5. Open or foreground the app to refresh. Personal URLs take priority; cloud images override bundled images; failed remote loads fall back to bundled images or placeholders. The catalog is persisted locally; remote image bytes rely on native image caching, not guaranteed offline storage. Failed image URLs retry on remount. Coverage measures assignments, not successful downloads.
+6. Run npm run typecheck and npx expo start --clear. Test matching, offline fallback, foreground refresh and blocked writes with a regular client. No live Supabase or native device test was performed here.
+The queue remains local and development-only. Global request collection and account-based admin access are future phases. Public assets can be viewed by anyone with the URL. Review technique and rights before publication.

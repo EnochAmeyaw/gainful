@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Gainful",
+    "slug": "gainful",
+    "version": "0.9.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.gainful.fitness"
+    },
+    "android": {
+      "package": "com.gainful.fitness",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#55dba1"
+      }
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#101714"
+    }
+  }
+}

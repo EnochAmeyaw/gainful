@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {begin,finish,itemFor}=require('../.test-build/workout.js');
+const {generate}=require('../.test-build/engine.js');
+const {seed}=require('../.test-build/seed.js');
+const chosen=generate(seed.exercises,'Push',45,()=>0.5);
+assert(chosen.length>0);assert(chosen.reduce((n,e)=>n+e.minutes,0)<=45);
+assert(generate(seed.exercises.map(e=>({...e,preference:'excluded'})),'Push',45).length===0);
+const a=begin(chosen.map(itemFor),'Test','Push',seed,1000);
+assert.equal(a.entries.length,a.items.reduce((n,i)=>n+i.sets,0));
+assert.throws(()=>finish(a));a.entries[0].completed=true;
+const restored=JSON.parse(JSON.stringify(a));const session=finish(restored,61000);
+assert.equal(session.entries.length,1);assert.equal(session.durationSeconds,60);assert.equal(session.id,a.id);
+console.log('Workout assertions passed');

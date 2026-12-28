@@ -1,7 +1,9 @@
 import {working} from './progression';
-import {ActiveWorkout,Exercise,PlanItem,Session,Split,State,uid,localDate} from './model';
-export const itemFor=(e:Exercise):PlanItem=>({id:uid(),exerciseId:e.id,sets:e.sets,reps:e.reps,rest:e.mode==='time'?30:90});
+import {ActiveWorkout,Exercise,PlanItem,Routine,Session,Split,State,uid,localDate} from './model';
+export const itemFor=(e:Exercise,goal?:string):PlanItem=>({id:uid(),exerciseId:e.id,sets:e.sets,reps:e.mode==='weight'?(goal==='Strength'?5:goal==='Endurance'?15:e.reps):e.reps,rest:e.mode==='time'?30:goal==='Strength'&&e.mode==='weight'?180:goal==='Endurance'?45:90});
 export function entriesFor(item:PlanItem,e:Exercise,unit:State['settings']['unit'],weight=0) {return Array.from({length:item.sets},(_,i)=>({setId:`${item.id}:${i}`,exerciseId:e.id,exerciseName:e.name,mode:e.mode,unit,weight:e.mode==='weight'?weight:0,reps:item.reps,completed:false}));}
 export function begin(items:PlanItem[],name:string,split:Split,data:State,now=Date.now()):ActiveWorkout {if(!items.length)throw Error('Empty workout');return {id:uid(),name,split,startedAt:now,items,unit:data.settings.unit,restUntil:0,entries:items.flatMap(item=>{const e=data.exercises.find(x=>x.id===item.exerciseId);if(!e)throw Error('Exercise unavailable');return entriesFor(item,e,data.settings.unit,working(data,e,data.settings.unit));})};}
 export function finish(active:ActiveWorkout,now=Date.now()):Session {const entries=active.entries.filter(e=>e.completed);if(!entries.length)throw Error('Complete at least one set');return {id:active.id,name:active.name,split:active.split,date:localDate(new Date(now)),durationSeconds:Math.max(0,Math.floor((now-active.startedAt)/1000)),entries};}
 export const volume=(session:Session,unit:State['settings']['unit'])=>session.entries.filter(e=>e.completed&&e.mode==='weight').reduce((sum,e)=>sum+e.weight*e.reps*(e.unit===unit?1:unit==='kg'?0.45359237:2.20462262),0);
+
+export function routineItems(r:Routine,data:State):PlanItem[]{return (r.items??r.exerciseIds.flatMap(id=>{const e=data.exercises.find(x=>x.id===id);return e?[itemFor(e)]:[];})).filter(i=>data.exercises.some(e=>e.id===i.exerciseId)).map(i=>({...i,id:uid()}));}

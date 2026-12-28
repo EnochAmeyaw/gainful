@@ -2,7 +2,7 @@
   "expo": {
     "name": "Gainful",
     "slug": "gainful",
-    "version": "0.8.0",
+    "version": "0.9.9",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "ios": {
