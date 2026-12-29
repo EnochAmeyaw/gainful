@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react';
+import {cloud} from './cloud';
+export function useAdmin(){const [allowed,setAllowed]=useState(false);useEffect(()=>{if(!cloud)return;const client=cloud;let live=true,version=0;const check=async()=>{const n=++version;setAllowed(false);const {data,error}=await client.rpc('gainful_is_admin');if(live&&n===version)setAllowed(!error&&data===true);};void check();const {data:{subscription}}=client.auth.onAuthStateChange(()=>{setAllowed(false);version++;setTimeout(()=>{if(live)void check();},0);});return()=>{live=false;subscription.unsubscribe();};},[]);return allowed;}
